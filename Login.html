@@ -1,3 +1,4 @@
+HTML
 <!DOCTYPE html>
 <html lang="es">
 
@@ -8,7 +9,7 @@
     <title>STARSITY - Acceso Institucional</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-        rel="stylesheet">
+          rel="stylesheet">
 
     <link rel="stylesheet" href="estilos.css">
 </head>
@@ -50,7 +51,7 @@
                     <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
                     <li class="nav-item"><a class="nav-link" href="Historia.html">Historia</a></li>
                     <li class="nav-item"><a class="nav-link" href="Informacion academica.html">Información académica</a></li>
-                    <li class="nav-item"><a class="nav-link" href="Opciones.html">Oferta académica</a></li>
+                    <li class="nav-link"><a class="nav-link" href="Opciones.html">Oferta académica</a></li>
                     <li class="nav-item"><a class="nav-link" href="Contacto.html">Contacto</a></li>
                     <li class="nav-item"><a class="nav-link" href="Valores1.html">Misión y visión</a></li>
                     <li class="nav-item"><a class="nav-link active" aria-current="page" href="login.html">Acceder</a></li>
@@ -60,14 +61,11 @@
     </nav>
 </header>
 
-
 <main class="main-content contenido-publico">
 
     <section class="acceso-institucional">
 
         <div class="acceso-contenedor-principal">
-
-            <!-- PESTAÑAS DE ACCESO Y REGISTRO -->
 
             <ul class="nav nav-pills acceso-tabs"
                 id="accesoTabs"
@@ -105,11 +103,7 @@
 
             </ul>
 
-            <!-- CONTENIDO DE LAS PESTAÑAS -->
-
             <div class="tab-content acceso-tab-content">
-
-                <!-- PESTAÑA DE INICIO DE SESIÓN -->
 
                 <div
                     class="tab-pane fade show active"
@@ -164,8 +158,6 @@
 
                 </div>
 
-                <!-- PESTAÑA DE REGISTRO -->
-
                 <div
                     class="tab-pane fade"
                     id="register-panel"
@@ -184,7 +176,6 @@
 
                         <form id="registerForm">
 
-                            <!-- NOMBRE -->
                             <label for="regNombre">Nombre</label>
                             <input
                                 type="text"
@@ -195,7 +186,6 @@
                                 autocomplete="given-name"
                                 required>
 
-                            <!-- APELLIDO -->
                             <label for="regApellido">Apellido</label>
                             <input
                                 type="text"
@@ -206,14 +196,12 @@
                                 autocomplete="family-name"
                                 required>
 
-                            <!-- TIPO DE PERFIL -->
                             <label for="regRol">Tipo de perfil</label>
                             <select id="regRol" name="rol" class="form-select mb-2">
                                 <option value="user">Estudiante</option>
                                 <option value="docente">Docente</option>
                             </select>
 
-                            <!-- CORREO ELECTRÓNICO -->
                             <label for="regEmail">Correo electrónico</label>
                             <input
                                 type="email"
@@ -223,7 +211,6 @@
                                 autocomplete="email"
                                 required>
 
-                            <!-- FECHA DE NACIMIENTO -->
                             <label for="regBirth">Fecha de nacimiento</label>
                             <input
                                 type="date"
@@ -231,7 +218,6 @@
                                 name="fechaNacimiento"
                                 required>
 
-                            <!-- CONTRASEÑA -->
                             <label for="regPass">Crear contraseña</label>
                             <input
                                 type="password"
@@ -248,7 +234,6 @@
                                 Mínimo 8 caracteres, incluyendo letras y números.
                             </small>
 
-                            <!-- CONFIRMACIÓN -->
                             <label for="regConfirmPass">Confirmar contraseña</label>
                             <input
                                 type="password"
@@ -260,7 +245,6 @@
 
                             <small id="passwordMensaje" class="password-mensaje"></small>
 
-                            <!-- BOTÓN -->
                             <button type="submit" class="btn btn-register">
                                 Crear mi cuenta
                             </button>
@@ -281,7 +265,6 @@
 
 </main>
 
-
 <footer class="pie-admin">
 
     <p>
@@ -292,7 +275,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
 <script src="script.js"></script>
 
 </body>
