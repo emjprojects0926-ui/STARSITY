@@ -55,7 +55,7 @@ header {
 
 .encabezado {
     padding: 25px 15px;
-    background-image: linear-gradient(120deg, #211824cc, #5b192dcc), url("Recursos/recinto2.png");
+    background-image: linear-gradient(120deg, #211824cc, #5b192dcc), url("recinto2.png");
     background-position: center;
     background-size: cover;
     color: white;
