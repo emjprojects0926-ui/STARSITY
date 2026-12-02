@@ -5,18 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>STARSITY - Noticias, avisos y actividades</title>
-    <link rel="stylesheet" href="../estilos.css">
+    <link rel="stylesheet" href="estilos.css">
 </head>
 
 <body>
 
 <header class="encabezado">
-    <img src="../Recursos/Logo.png" class="logo" alt="Logo Universidad Cultural STARSITY">
+    <img src="Recursos/Logo.png" class="logo" alt="Logo Universidad Cultural STARSITY">
     <h1>Universidad Cultural STARSITY</h1>
     <h2 style="color: white;">Noticias, avisos y actividades</h2>
     <nav>
         <ul>
-            <li><a href="../Administraccion/admin-dashboard.html">Panel admin</a></li>
+            <li><a href="admin-dashboard.html">Panel admin</a></li>
         </ul>
     </nav>
 </header>
@@ -30,7 +30,7 @@
             <button type="button" id="btnVistaPreviaInicio" class="btn-accion">
                 Ver vista previa de Inicio
             </button>
-            <a href="../Administraccion/admin-dashboard.html" class="btn-accion">
+            <a href="admin-dashboard.html" class="btn-accion">
                 Regresar al panel admin
             </a>
         </div>
@@ -56,7 +56,7 @@
         </div>
 
         <div class="marco-miniatura-inicio" id="marcoMiniatura">
-            <iframe id="iframeInicio" src="../index.html" title="Vista previa de Inicio"></iframe>
+            <iframe id="iframeInicio" src="index.html" title="Vista previa de Inicio"></iframe>
         </div>
     </section>
 
@@ -80,7 +80,7 @@
 
             <div class="form-grupo">
                 <label for="urlImagen">O ruta / URL de imagen (opcional):</label>
-                <input type="text" id="urlImagen" placeholder="Ej: ../Recursos/Logo.png o https://...">
+                <input type="text" id="urlImagen" placeholder="Ej: Logo.png o https://...">
             </div>
 
             <button type="submit" class="btn-accion">Guardar y publicar en Inicio</button>
@@ -106,7 +106,7 @@
         !sessionStorage.getItem("usuarioLogueado")
     ) {
         alert("Acceso restringido: debes iniciar sesión como administrador.");
-        window.location.replace("../Recursos/login.html");
+        window.location.replace("login.html");
     }
 
     const CLAVE_INFO = "starsity_info_academica";
@@ -247,7 +247,7 @@
 
     function refrescarVistaPreviaInicio() {
         if (iframeInicio && contenedorVistaPrevia && contenedorVistaPrevia.style.display !== "none") {
-            iframeInicio.src = "../index.html?v=" + Date.now();
+            iframeInicio.src = "index.html?v=" + Date.now();
         }
     }
 
@@ -256,7 +256,7 @@
             const estaVisible = contenedorVistaPrevia.style.display === "block";
             contenedorVistaPrevia.style.display = estaVisible ? "none" : "block";
             if (!estaVisible) {
-                iframeInicio.src = "../index.html?v=" + Date.now();
+                iframeInicio.src = "index.html?v=" + Date.now();
             }
         });
     }

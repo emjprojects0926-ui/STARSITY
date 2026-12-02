@@ -34,6 +34,14 @@ function validarPasswordSegura(password) {
     return /^(?=.*[A-Za-z])(?=.*[0-9]).{8,}$/.test(password);
 }
 
+function esFechaNacimientoValida(fechaStr) {
+    const fecha = new Date(fechaStr + 'T00:00:00');
+    if (Number.isNaN(fecha.getTime())) return false;
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    return fecha <= hoy;
+}
+
 // Genera un usuario único no repetido según el rol (EST-2026-XXX o DOC-2026-XXX)
 function generarUsuarioUnico(rol, usuariosExistentes) {
     const prefijo = rol === 'docente' ? 'DOC' : 'EST';
@@ -47,7 +55,7 @@ function generarUsuarioUnico(rol, usuariosExistentes) {
         correlativo++;
     } while (
         candidato.toLowerCase() === ADMIN_USER ||
-        usuariosExistentes.some(u => u.usuario.toLowerCase() === candidato.toLowerCase())
+        usuariosExistentes.some(u => (u.usuario || '').toLowerCase() === candidato.toLowerCase())
     );
 
     return candidato;
@@ -95,7 +103,6 @@ if (registerForm) {
         const password = document.getElementById('regPass')?.value || '';
         const confirmarPassword = document.getElementById('regConfirmPass')?.value || '';
 
-        // Validar campos y longitud
         if (nombre.length < 2 || apellido.length < 2) {
             mostrarMensaje('Completa nombre y apellido (mínimo 2 caracteres cada uno).');
             return;
@@ -103,6 +110,11 @@ if (registerForm) {
 
         if (!correo || !fechaNacimiento) {
             mostrarMensaje('Completa todos los campos obligatorios.');
+            return;
+        }
+
+        if (!esFechaNacimientoValida(fechaNacimiento)) {
+            mostrarMensaje('Ingresa una fecha de nacimiento válida.');
             return;
         }
 
@@ -118,7 +130,6 @@ if (registerForm) {
 
         const usuariosGuardados = obtenerUsuariosRegistrados();
 
-        // Evitar correos duplicados
         const correoExiste = usuariosGuardados.some(
             u => (u.correo || '').toLowerCase() === correo
         );
@@ -128,10 +139,8 @@ if (registerForm) {
             return;
         }
 
-        // Generar usuario único
         const usuarioGenerado = generarUsuarioUnico(rol, usuariosGuardados);
 
-        // Primera alerta: mostrar usuario y contraseña para guardar
         alert(
             '¡Datos validados!\n\n' +
             'Nombre: ' + nombre + ' ' + apellido + '\n' +
@@ -140,7 +149,6 @@ if (registerForm) {
             'Por favor, guarda o anota tu usuario y contraseña en un lugar seguro.'
         );
 
-        // Segunda alerta: confirmar si ya se grabaron o anotaron
         const confirmado = confirm(
             '¿Estás seguro de que ya grabaste o anotaste estos datos en un lugar seguro?\n\n' +
             'Usuario asignado: ' + usuarioGenerado + '\n' +
@@ -153,7 +161,6 @@ if (registerForm) {
             return;
         }
 
-        // Crear y guardar nuevo usuario
         const nuevoUsuario = {
             usuario: usuarioGenerado,
             nombrePila: nombre,
@@ -172,13 +179,12 @@ if (registerForm) {
         sessionStorage.setItem('rol', nuevoUsuario.rol);
 
         if (nuevoUsuario.rol === 'docente') {
-            window.location.href = '../Administraccion/docente.html';
+            window.location.href = 'docente.html';
         } else {
-            window.location.href = '../Administraccion/estudiante.html';
+            window.location.href = 'estudiante.html';
         }
     });
 }
-
 
 // ===================================
 // 2. INICIO DE SESIÓN
@@ -188,10 +194,15 @@ if (loginForm) {
     loginForm.addEventListener('submit', function(e) {
         e.preventDefault();
 
-        const usuarioIngresado = document.getElementById('loginUser')
-            .value.trim().toLowerCase();
+        const usuarioIngresado = (document.getElementById('loginUser')?.value || '')
+            .trim()
+            .toLowerCase();
+        const passwordIngresada = document.getElementById('loginPass')?.value || '';
 
-        const passwordIngresada = document.getElementById('loginPass').value;
+        if (!usuarioIngresado || !passwordIngresada) {
+            mostrarMensaje('Ingresa tu usuario o correo y tu contraseña.');
+            return;
+        }
 
         // ADMINISTRADOR
         if (
@@ -202,7 +213,7 @@ if (loginForm) {
             sessionStorage.setItem('nombrePila', 'Administrador');
             sessionStorage.setItem('rol', 'admin');
 
-            window.location.href = '../Administraccion/admin-dashboard.html';
+            window.location.href = 'admin-dashboard.html';
             return;
         }
 
@@ -211,38 +222,30 @@ if (loginForm) {
 
         const usuarioEncontrado = usuariosGuardados.find(
             u =>
-                (u.usuario.toLowerCase() === usuarioIngresado ||
+                ((u.usuario || '').toLowerCase() === usuarioIngresado ||
                  (u.correo || '').toLowerCase() === usuarioIngresado) &&
                 u.password === passwordIngresada
         );
 
         if (usuarioEncontrado) {
-            sessionStorage.setItem(
-                'usuarioLogueado',
-                usuarioEncontrado.usuario
-            );
-
-            sessionStorage.setItem(
-                'nombrePila',
-                usuarioEncontrado.nombrePila || usuarioEncontrado.usuario
-            );
-
-            sessionStorage.setItem(
-                'rol',
-                usuarioEncontrado.rol || 'user'
-            );
+            sessionStorage.setItem('usuarioLogueado', usuarioEncontrado.usuario);
+            sessionStorage.setItem('nombrePila', usuarioEncontrado.nombrePila || usuarioEncontrado.usuario);
+            sessionStorage.setItem('rol', usuarioEncontrado.rol || 'user');
 
             if (usuarioEncontrado.rol === 'docente') {
-                window.location.href = '../Administraccion/docente.html';
+                window.location.href = 'docente.html';
             } else {
-                window.location.href = '../Administraccion/estudiante.html';
+                window.location.href = 'estudiante.html';
             }
         } else {
-            alert('Usuario o contraseña incorrectos.');
+            mostrarMensaje('Usuario o contraseña incorrectos.');
         }
     });
 }
 
+// ===================================
+// 3. TARJETAS (UN SOLO LISTENER)
+// ===================================
 
 document.addEventListener('click', (event) => {
     const trigger = event.target.closest('.noticia-flip-trigger');
@@ -255,64 +258,22 @@ document.addEventListener('click', (event) => {
     const front = card.querySelector('.noticia-flip-front');
     const back = card.querySelector('.noticia-flip-back');
 
-    front.setAttribute('aria-hidden', String(isFlipped));
-    back.setAttribute('aria-hidden', String(!isFlipped));
-    front.inert = isFlipped;
-    back.inert = !isFlipped;
+    if (front) {
+        front.setAttribute('aria-hidden', String(isFlipped));
+        front.inert = isFlipped;
+    }
+
+    if (back) {
+        back.setAttribute('aria-hidden', String(!isFlipped));
+        back.inert = !isFlipped;
+    }
 
     card.querySelectorAll('.noticia-flip-trigger').forEach((button) => {
         button.setAttribute('aria-expanded', String(isFlipped));
     });
 
     const nextButton = isFlipped
-        ? back.querySelector('.noticia-flip-trigger')
-        : front.querySelector('.noticia-flip-trigger');
+        ? back?.querySelector('.noticia-flip-trigger')
+        : front?.querySelector('.noticia-flip-trigger');
     nextButton?.focus({ preventScroll: true });
 });
-
-
-
-const CATALOGO_MATERIAS = [
-    {
-        codigo: "INF-101",
-        nombre: "Fundamentos de Programación",
-        creditos: 4,
-        horario: "Lun y Mié 08:00 - 10:00",
-        docenteId: "docente1",
-        docenteNombre: "Prof. Carlos Méndez",
-        periodo: "2026-2",
-        retencion: false
-    },
-    {
-        codigo: "MAT-102",
-        nombre: "Cálculo Diferencial",
-        creditos: 4,
-        horario: "Mar y Jue 10:00 - 12:00",
-        docenteId: "docente2",
-        docenteNombre: "Dra. Elena Rosario",
-        periodo: "2026-2",
-        retencion: false
-    },
-    {
-        codigo: "HIS-110",
-        nombre: "Historia Cultural Dominicana",
-        creditos: 3,
-        horario: "Vie 14:00 - 17:00",
-        docenteId: "docente1",
-        docenteNombre: "Prof. Carlos Méndez",
-        periodo: "2026-2",
-        retencion: false
-    },
-    {
-        codigo: "ADM-201",
-        nombre: "Gestión Administrativa Universitaria",
-        creditos: 3,
-        horario: "Mié 16:00 - 19:00",
-        docenteId: "docente2",
-        docenteNombre: "Dra. Elena Rosario",
-        periodo: "2026-1",
-        retencion: true
-    }
-];
-
-
